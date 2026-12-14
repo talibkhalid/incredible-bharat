@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #14100a;
+  --color-coal: #201707;
+  --color-bark: #2b1f10;
+  --color-paper: #f5ecdc;
+  --color-cream: #ece0c8;
+  --color-sand: #e2d2b4;
+  --color-saffron: #e2762c;
+  --color-flame: #c2451e;
+  --color-maroon: #6e1e26;
+  --color-gold: #c89b4e;
+  --color-goldlight: #e8c584;
+  --color-peacock: #17483f;
+  --color-leaf: #3f6b4f;
+
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-hindi: "Tiro Devanagari Serif", serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-saffron);
+  color: var(--color-ink);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #14100a;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a2c17;
+  border-radius: 8px;
+  border: 2px solid #14100a;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-saffron);
+}
+
+/* ---------- typography helpers ---------- */
+.stroke-paper {
+  -webkit-text-stroke: 1.5px rgba(245, 236, 220, 0.4);
+  color: transparent;
+  transition: -webkit-text-stroke-color 0.35s ease;
+}
+.stroke-paper:hover {
+  -webkit-text-stroke-color: rgba(226, 118, 44, 0.95);
+}
+.stroke-ink {
+  -webkit-text-stroke: 1.5px rgba(20, 16, 10, 0.35);
+  color: transparent;
+}
+.stroke-gold {
+  -webkit-text-stroke: 1.5px rgba(200, 155, 78, 0.65);
+  color: transparent;
+}
+.text-goldgrad {
+  background: linear-gradient(100deg, #e8c584 0%, #c89b4e 38%, #f3d9a4 62%, #b37f33 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- motion utilities ---------- */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 42s linear infinite;
+}
+.animate-marquee-slow {
+  animation: marquee 70s linear infinite;
+}
+.marquee-hover:hover .animate-marquee,
+.marquee-hover:hover .animate-marquee-slow {
+  animation-play-state: paused;
+}
+
+@keyframes spin-360 {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slower {
+  animation: spin-360 22s linear infinite;
+}
+
+@keyframes kenburns {
+  0% {
+    transform: scale(1.18) translateY(0);
+  }
+  100% {
+    transform: scale(1.03) translateY(-1.5%);
+  }
+}
+.animate-kenburns {
+  animation: kenburns 9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cue-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(34px);
+    opacity: 0;
+  }
+}
+.animate-cue {
+  animation: cue-dot 1.8s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+.animate-float {
+  animation: float-y 6s ease-in-out infinite;
+}
+
+/* ---------- indian flag ---------- */
+@keyframes flag-wave {
+  0%,
+  100% {
+    transform: perspective(700px) rotateY(-13deg) rotateZ(-0.8deg);
+  }
+  50% {
+    transform: perspective(700px) rotateY(13deg) rotateZ(0.8deg);
+  }
+}
+.animate-flag-wave {
+  animation: flag-wave 2.6s ease-in-out infinite;
+  transform-origin: left center;
+}
+
+@keyframes ripple-move {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: 320px;
+  }
+}
+.flag-ripple {
+  background: repeating-linear-gradient(
+    105deg,
+    rgba(20, 16, 10, 0.14) 0px,
+    rgba(255, 255, 255, 0.16) 14px,
+    transparent 30px
+  );
+  mix-blend-mode: soft-light;
+  animation: ripple-move 3.5s linear infinite;
+}
+
+@keyframes chakra-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-chakra {
+  animation: chakra-spin 12s linear infinite;
+  transform-origin: center;
+}
+
+/* ---------- texture & shapes ---------- */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.arch {
+  border-radius: 999px 999px 18px 18px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.tricolor {
+  background: linear-gradient(90deg, #ff9933 0%, #ff9933 33.4%, #f5ecdc 33.4%, #f5ecdc 66.6%, #138808 66.6%, #138808 100%);
+}
